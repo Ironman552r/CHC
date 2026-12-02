@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent Activities | Chennuri Charitable Trust</title>
+<meta name="description" content="Recent activities of Chennuri Charitable Trust in education, welfare and religious service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:56px}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;transition:all .2s}
+  .filters button:hover{border-color:var(--blue);color:var(--blue)}
+  .filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(17,89,178,.25)}
+
+  .list{display:grid;gap:28px}
+  .item{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+  .item[hidden]{display:none}
+  .item:nth-child(even) .gallery{order:2}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gallery.one{grid-template-columns:1fr}
+  .gallery .photo{aspect-ratio:600/350;border-radius:14px;box-shadow:none}
+  .gallery .photo img{transition:transform .5s}
+  .gallery .photo:hover img{transform:scale(1.04)}
+  .gallery.one .photo{aspect-ratio:600/350}
+  .item .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .item .place{font-size:13.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+  .item .place svg{width:15px;height:15px}
+  .item h2{font-size:clamp(22px,2.4vw,28px);font-weight:700;margin:14px 0 14px}
+  .item .prose p{font-size:15.5px}
+  .item .prose p+p{margin-top:12px}
+  .item figcaption{margin-top:14px;font-style:italic}
+  .item .text{padding-right:12px}
+  .item:nth-child(even) .text{padding:0 0 0 12px}
+
+  @media (max-width:900px){
+    .item{grid-template-columns:1fr;gap:28px;padding:20px}
+    .item:nth-child(even) .gallery{order:0}
+    .item .text,.item:nth-child(even) .text{padding:0 6px 8px}
+  }
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>Activities</span></nav>
+    <h1 class="h1">Recent Activities</h1>
+    <p class="lead">Classrooms, libraries, awards, meals and shelter: a look at what the Trust and the family have supported.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filters reveal" role="group" aria-label="Filter activities">
+      <button aria-pressed="true" data-filter="all">All</button>
+      <button aria-pressed="false" data-filter="education">Education</button>
+      <button aria-pressed="false" data-filter="welfare">Welfare</button>
+      <button aria-pressed="false" data-filter="religious">Religious</button>
+    </div>
+
+    <div class="list">
+      <article class="item reveal" id="vedadri" data-cat="religious">
+        <div class="gallery" data-zoom>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-2.jpg" alt="Choultry room at Vedadri" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-3.jpg" alt="Name plaque at the Vedadri choultry" loading="lazy"></div>
+        </div>
+        <div class="text">
+          <div class="meta"><span class="tag">Religious</span><span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Vedadri, near Jaggayyapet</span></div>
+          <h2>A room at the choultry in Vedadri</h2>
+          <div class="prose"><p>We donated for a room in a choultry for Brahmins near the famous pilgrimage centre of Sri Narasimha Swamy Temple, Vedadri, Krishna District. The room is named after Chennuri Janaki Ram, Smt Rama Lakshmi and Chennuri Pardha Saradhi.</p><p>The choultry offers free accommodation throughout the year to poor Brahmin families who come from other places for darshan of Lord Sri Narasimha Swamy.</p></div>
+        </div>
+      </article>
+
+      <article class="item reveal" id="digital-classroom" data-cat="education">
+        <div class="gallery" data-zoom>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-5.jpg" alt="Inauguration of the digital classroom" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-4.jpg" alt="Students in the digital classroom, Jaggayyapet" loading="lazy"></div>
+        </div>
+        <div class="text">
+          <div class="meta"><span class="tag">Education</span><span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Jaggayyapet</span></div>
+          <h2>Digital classroom at ZP Higher Secondary School</h2>
+          <div class="prose"><p>In 2016 the Government of AP proposed a scheme to build digital classrooms in all schools in the state. Chennuri Venkata Subba Row donated one in the names of his parents, Late Sri Chennuri Janaki Ram and Smt Chennuri Rama Lakshmi, at the Zilla Parishad Higher Secondary School in Jaggayyapet, where he studied from 6th to 10th class.</p><p>Smt Sandhya Rani, IPoS, then Commissioner of School Education, Govt of AP, and Mr Jayaram Komati, Resident Representative for North America, attended the inauguration with students, teachers, local leaders and district education officials.</p></div>
+        </div>
+      </article>
+
+      <article class="item reveal" id="library" data-cat="education">
+        <div class="gallery" data-zoom>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-3a.jpg" alt="MBA batchmates reunion at Andhra University" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-3b.jpg" alt="The rebuilt library, Department of Commerce and Management" loading="lazy"></div>
+        </div>
+        <div class="text">
+          <div class="meta"><span class="tag">Education</span><span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Andhra University, Visakhapatnam</span></div>
+          <h2>Rebuilding the library at Andhra University</h2>
+          <div class="prose"><p>As an MBA alumnus, Mr Subba Row played an active role in his batchmates' reunion and visit to the Department of Commerce &amp; Management. The department's library had been heavily damaged by Cyclone Hudhud and closed.</p><p>In 2019, he was one of seven MBA classmates who donated to rebuild the facility.</p></div>
+        </div>
+      </article>
+
+      <article class="item reveal" id="awards" data-cat="education">
+        <div class="gallery" data-zoom>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-6.jpg" alt="Appreciation certificates for top students" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-7.jpg" alt="Mr Bala Krishna presenting a certificate and cheque" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-11.JPG" alt="Best Teacher Awards event, Hyderabad" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-10.JPG" alt="Mr Bala Krishna speaking at the Teachers Day event" loading="lazy"></div>
+        </div>
+        <div class="text">
+          <div class="meta"><span class="tag">Education</span><span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Hyderabad</span></div>
+          <h2>Appreciation certificates &amp; cash awards</h2>
+          <div class="prose">
+            <p>Through our association with Arrow Publications, we held a function at the Arrow premises in Moulali, Hyderabad, and invited 22 students who topped the 10th class and Intermediate examinations. Each received an appreciation certificate and a token cash award. We plan to do this every year.</p>
+            <p>To further support educational excellence, we co-sponsored the Sahodaya Schools Complex Teachers Day event in Hyderabad on 11 September 2025, where 500 teachers from CBSE schools received Best Teacher Awards. Trustee Mr Chennuri V Bala Krishna spoke about the Trust's objectives and activities and was appreciated by the organisers and the audience.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="item reveal" id="sadhana" data-cat="welfare">
+        <div class="gallery" data-zoom>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-8.jpg" alt="At Sadhana Institute, Hyderabad" loading="lazy"></div>
+          <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/project-9.jpg" alt="Lunch sponsored for residents of Sadhana Institute" loading="lazy"></div>
+        </div>
+        <div class="text">
+          <div class="meta"><span class="tag">Welfare</span><span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Hyderabad</span></div>
+          <h2>Supporting Sadhana Institute</h2>
+          <div class="prose"><p>Sadhana Institute for the Mentally Challenged is a renowned NGO, ably managed for the last 20 years by Sri Madhusudhan Reddy and Smt Surekha Reddy. We support it with regular donations, have supplied bed sheets and attended its events.</p><p>We regularly sponsor lunch for its 200 residents on important days such as festivals and the birthdays of Chennuri family members.</p></div>
+        </div>
+      </article>
+
+      <article class="item reveal" id="orphanages" data-cat="welfare">
+        <div class="gallery one">
+          <div class="photo" style="display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-50),var(--blue-100))">
+            <svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#1159b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M12 18s-3.5-2-3.5-4.3A1.9 1.9 0 0 1 12 12.5a1.9 1.9 0 0 1 3.5 1.2C15.5 16 12 18 12 18z"/></svg>
+          </div>
+        </div>
+        <div class="text">
+          <div class="meta"><span class="tag">Welfare</span></div>
+          <h2>Donations to orphanages</h2>
+          <div class="prose"><p>We regularly donate to orphanages whenever we receive a request, most often on the birthdays and wedding anniversaries of Chennuri family members.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Be part of the next chapter</h2>
+        <p>Your donation helps the Trust reach more students, families and communities.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-white" href="contact.html#donate">Donate now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.filters button');
+    var items = document.querySelectorAll('.item');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        var f = b.dataset.filter;
+        items.forEach(function (it) { it.hidden = f !== 'all' && it.dataset.cat !== f; });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

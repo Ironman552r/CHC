@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact &amp; Donate | Chennuri Charitable Trust</title>
+<meta name="description" content="Contact Chennuri Charitable Trust, request support, or donate to the Trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .contact-grid .h2{margin:14px 0 18px}
+  .info{display:grid;gap:14px;margin-top:32px}
+  .info a,.info div{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s}
+  .info a:hover{border-color:var(--blue-100);box-shadow:var(--shadow)}
+  .info small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .info b{display:block;font-weight:600;color:var(--navy);line-height:1.5;word-break:break-word}
+  .info .icon-badge{flex-shrink:0;width:46px;height:46px}
+
+  .form{padding:40px}
+  .form h3{font-size:24px;font-weight:700}
+  .form > p{color:var(--muted);margin:8px 0 26px;font-size:15px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:grid;gap:8px;margin-bottom:16px}
+  .field label{font-size:14px;font-weight:600;color:var(--navy)}
+  .field input,.field textarea{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--blue-50);transition:border-color .2s,background .2s,box-shadow .2s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(17,89,178,.12)}
+  .field textarea{min-height:150px;resize:vertical}
+  .form .btn{width:100%;justify-content:center;margin-top:6px}
+  .form-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+
+  /* Donate */
+  .donate{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .donate .h2{color:#fff;margin:14px 0 18px}
+  .donate .lead{color:rgba(255,255,255,.78)}
+  .donate ul{list-style:none;display:grid;gap:12px;margin-top:28px}
+  .donate li{display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.85)}
+  .donate li svg{width:22px;height:22px;flex-shrink:0;padding:4px;border-radius:50%;background:rgba(156,195,245,.18);color:#9cc3f5;margin-top:2px}
+  .bank{background:#fff;color:var(--text);border-radius:24px;padding:32px;box-shadow:0 40px 80px rgba(0,0,0,.3)}
+  .bank-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+  .bank-head small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .bank-head b{display:block;font-family:var(--display);font-size:20px;color:var(--navy);margin-top:4px}
+  .bank dl{display:grid;gap:4px;margin-top:18px}
+  .bank dl div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .bank dl div:last-child{border-bottom:0}
+  .bank dt{font-size:14px;color:var(--muted)}
+  .bank dd{font-weight:700;color:var(--navy);text-align:right;display:flex;gap:8px;align-items:center}
+  .copy{border:0;background:var(--blue-50);color:var(--blue);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background .2s}
+  .copy:hover{background:var(--blue-100)}
+  .copy svg{width:15px;height:15px}
+  .qr{display:flex;gap:20px;align-items:center;margin-top:20px;padding:16px;border-radius:16px;background:var(--blue-50)}
+  .qr img{width:104px;border-radius:10px;background:#fff;cursor:zoom-in}
+  .qr p{font-size:14px;color:var(--muted)}
+  .qr b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s,transform .25s;z-index:150;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:960px){
+    .contact-grid,.donate{grid-template-columns:1fr;gap:44px}
+  }
+  @media (max-width:560px){
+    .row{grid-template-columns:1fr;gap:0}
+    .form{padding:26px}
+    .bank{padding:24px}
+    .bank dl div{flex-direction:column;align-items:flex-start;gap:4px}
+    .bank dd{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>Contact</span></nav>
+    <h1 class="h1">Contact &amp; Donate</h1>
+    <p class="lead">Request support for a case, ask a question, or contribute to the Trust's work.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="h2">Need support? Tell us about it.</h2>
+      <div class="prose"><p>If you have a case or proposal that needs support, please send us a letter with a clear description of the need and the amount required, along with photos or videos. We will review it and respond based on the case and the funds available.</p></div>
+      <div class="info">
+        <a href="tel:+919849599625"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Phone</small><b>+91 98495 99625 &middot; +91 98491 65483</b></span></a>
+        <a href="mailto:chennuricharitabletrust@gmail.com"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small><b>chennuricharitabletrust@gmail.com</b></span></a>
+        <a href="https://maps.google.com/?q=Moti+Nagar+Hyderabad+500018" target="_blank" rel="noopener"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Address</small><b>Plot No. 8, JanakiRamam, H.No. 13-1-105/2, Moti Nagar, Hyderabad 500018</b></span></a>
+      </div>
+    </div>
+
+    <form class="card form reveal d1" id="contact-form" novalidate>
+      <h3>Send us a message</h3>
+      <p>We read every message and reply as soon as we can.</p>
+      <div class="row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" required></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Describe the need and the amount required, if any." required></textarea></div>
+      <button class="btn btn-primary" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-note">This opens your email app with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section bg-navy on-dark" id="donate">
+  <div class="wrap donate">
+    <div class="reveal">
+      <span class="eyebrow">Donate to the Trust</span>
+      <h2 class="h2">Help us serve more people</h2>
+      <p class="lead">The Chennuri family raised the first capital and runs the Trust on its interest earnings alone. We invite family members, friends and philanthropists who know our work to contribute.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Zero administrative expense</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Law-abiding, meets all statutory obligations and files tax returns regularly</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Tax exemption applied for and awaited</li>
+      </ul>
+    </div>
+    <div class="bank reveal d1">
+      <div class="bank-head">
+        <div><small>Bank transfer</small><b>Chennuri Charitable Trust</b></div>
+        <span class="tag">Savings account</span>
+      </div>
+      <dl>
+        <div><dt>Bank</dt><dd>The Federal Bank Ltd</dd></div>
+        <div><dt>Branch</dt><dd>Hyderabad Main Branch</dd></div>
+        <div><dt>Account no.</dt><dd>11240100216042 <button class="copy" data-copy="11240100216042" aria-label="Copy account number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd></div>
+        <div><dt>IFSC</dt><dd>FDRL0001124 <button class="copy" data-copy="FDRL0001124" aria-label="Copy IFSC code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd></div>
+      </dl>
+      <div class="qr" data-zoom>
+        <img src="https://www.chennuricharitabletrust.com/img/bankqrcode.jpg" alt="QR code to pay Chennuri Charitable Trust">
+        <p><b>Scan to pay</b>Use any UPI app. Tap the code to enlarge it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script>
+  (function () {
+    var EMAIL = 'chennuricharitabletrust@gmail.com';
+    var form = document.getElementById('contact-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var d = new FormData(form);
+      var body = d.get('message') + '\n\n' + d.get('name') + '\n' + d.get('email');
+      location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(d.get('subject')) + '&body=' + encodeURIComponent(body);
+    });
+
+    var toast = document.querySelector('.toast'), t;
+    document.querySelectorAll('.copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.copy;
+        (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () {
+          toast.textContent = 'Copied ' + v;
+        }, function () { toast.textContent = v; });
+        toast.classList.add('show');
+        clearTimeout(t); t = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

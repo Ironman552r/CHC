@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sri Kodanda Rama Temple | Chennuri Charitable Trust</title>
+<meta name="description" content="Sri Kodanda Rama Devalayam in Chennuru village, Krishna District: a century-old temple cared for by the Chennuri and Puppala families, and the new Bhajan Mandir project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .intro-grid .h2{margin:14px 0 22px}
+  .stack{position:relative;padding:0 0 70px 60px}
+  .stack .photo{aspect-ratio:4/3}
+  .stack .photo.back{width:78%}
+  .stack .photo.front{position:absolute;right:0;bottom:0;width:62%;border:6px solid #fff;box-shadow:var(--shadow-lg)}
+  .stack .label{position:absolute;left:0;top:28px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;gap:12px;align-items:center}
+  .stack .label b{display:block;font-family:var(--display);font-size:26px;color:var(--blue);line-height:1}
+  .stack .label span{font-size:13px;color:var(--muted);line-height:1.35}
+  .photo-note{display:flex;gap:18px;margin-top:22px;font-size:13px;color:var(--muted)}
+  .photo-note span{display:flex;gap:8px;align-items:center}
+  .photo-note i{width:8px;height:8px;border-radius:50%;background:var(--blue-400)}
+  .photo-note span+span i{background:var(--navy)}
+
+  /* Timeline */
+  .timeline{position:relative;display:grid;gap:18px;max-width:900px;margin-inline:auto}
+  .timeline::before{content:"";position:absolute;left:131px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--blue-100),var(--blue) 50%,var(--blue-100))}
+  .t-item{display:grid;grid-template-columns:112px 40px 1fr;gap:0;align-items:start}
+  .t-year{font-family:var(--display);font-weight:700;font-size:22px;color:var(--blue);text-align:right;padding-top:18px}
+  .t-dot{position:relative;margin-top:24px;justify-self:center;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 0 0 6px var(--blue-50)}
+  .t-body{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow);margin-left:12px}
+  .t-body h3{font-size:18px;font-weight:500;margin-bottom:6px}
+  .t-body p{font-size:15px;color:var(--muted)}
+  .t-item.now .t-dot{background:var(--blue)}
+  .t-item.now .t-body{border-color:var(--blue-100);background:linear-gradient(180deg,#fff,var(--blue-50))}
+
+  /* Worship */
+  .worship{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .worship .photo{aspect-ratio:512/300}
+  .checks{list-style:none;display:grid;gap:14px;margin-top:28px}
+  .checks li{display:flex;gap:14px;align-items:flex-start;color:var(--muted)}
+  .checks li b{color:var(--text);font-weight:600}
+  .checks svg{flex-shrink:0;width:24px;height:24px;padding:5px;border-radius:50%;background:var(--blue-50);color:var(--blue);margin-top:1px}
+
+  /* Project */
+  .project{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);overflow:hidden}
+  .project-strip{aspect-ratio:787/180;background:var(--blue-100)}
+  .project-strip img{width:100%;height:100%;object-fit:cover}
+  .project-body{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:56px}
+  .project-body .h2{margin:16px 0 20px}
+  .facts{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;align-self:start}
+  .fact{background:#fff;padding:18px 22px;display:flex;gap:16px;align-items:center}
+  .fact .icon-badge{width:44px;height:44px;border-radius:12px}
+  .fact .icon-badge svg{width:20px;height:20px}
+  .fact small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .fact b{display:block;font-family:var(--display);font-weight:500;font-size:17px;color:var(--navy);line-height:1.35}
+  .appeal{margin-top:30px;padding:22px 24px;border-radius:16px;background:var(--blue-50);border-left:4px solid var(--blue)}
+  .appeal p{color:var(--text);font-weight:500}
+  .appeal .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+  /* Trusts */
+  .trusts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .trust{display:flex;flex-direction:column}
+  .trust .h3{margin:20px 0 12px}
+  .trust p{color:var(--muted)}
+  .people{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .people span{font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--blue-50);color:var(--navy)}
+  .trust .more{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--blue)}
+  .trust .more svg{width:18px;height:18px;transition:transform .2s}
+  .trust .more:hover svg{transform:translateX(3px)}
+
+  @media (max-width:960px){
+    .intro-grid,.worship,.project-body{grid-template-columns:1fr;gap:44px}
+    .project-body{padding:36px 28px}
+    .trusts{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .stack{padding:0 0 48px 0}
+    .stack .label{left:auto;right:12px;top:12px}
+    .timeline::before{left:7px}
+    .t-item{grid-template-columns:16px 1fr;column-gap:20px}
+    .t-year{grid-column:2;grid-row:1;text-align:left;padding:0;font-size:18px}
+    .t-dot{grid-column:1;grid-row:1;margin-top:5px}
+    .t-body{grid-column:2;margin:6px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>Sri Kodanda Rama Temple</span></nav>
+    <h1 class="h1">Sri Kodanda Rama Temple</h1>
+    <p class="lead">Sri Kodanda Rama Devalayam, Chennuru, Pedana Mandal, Krishna District. A village temple built by our forefathers about a century ago, and still cared for by their families today.</p>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="section">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      <span class="eyebrow">Our heritage</span>
+      <h2 class="h2">A temple our forefathers built, and our families still keep</h2>
+      <div class="prose">
+        <p>One of the major activities of the <strong>Chennuri family, Hyderabad</strong> is managing, maintaining and developing Sri Kodanda Rama Devalayam in Chennuru village.</p>
+        <p>This small temple was originally constructed by the forefathers of the Chennuri family, and the family took up the responsibility of managing it with the help and support of the <strong>Puppala family</strong> of Chennuru, whose forefathers were also involved in building the temple some 100 years ago.</p>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <div class="stack" data-zoom>
+        <div class="photo back"><img src="https://www.chennuricharitabletrust.com/img/Templenew1a.jpg" alt="The original Sri Kodanda Rama temple in Chennuru before reconstruction"></div>
+        <div class="photo front"><img src="https://www.chennuricharitabletrust.com/img/Templenew1b.jpg" alt="The reconstructed Sri Kodanda Rama temple, completed in 2016"></div>
+        <div class="label"><b>100</b><span>years of<br>devotion</span></div>
+      </div>
+      <div class="photo-note"><span><i></i>Original temple</span><span><i></i>Reconstructed in 2016</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="section bg-soft">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Through the years</span>
+      <h2 class="h2">A century of care</h2>
+      <p class="lead">How two families have kept the temple open, rebuilt it and continue to grow it for the village.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal"><div class="t-year">c. 1920s</div><div class="t-dot"></div><div class="t-body"><h3>The temple is built</h3><p>The forefathers of the Chennuri and Puppala families construct Sri Kodanda Rama Devalayam in Chennuru village.</p></div></div>
+      <div class="t-item reveal"><div class="t-year">1987</div><div class="t-dot"></div><div class="t-body"><h3>Reopened after closure</h3><p>Chennuri family members Sri Dasaradha Rama Rao garu, Sri Pardha Saradhy garu, CV Subba Rao garu (s/o Sri Chalapathi Rao), CV Subba Rao (s/o Sri Dasaradha Rama Rao) and CV Subba Row (s/o Sri Janaki Ram) reopen the closed temple.</p></div></div>
+      <div class="t-item reveal"><div class="t-year">~20 years</div><div class="t-dot"></div><div class="t-body"><h3>Kept going by family donations</h3><p>Late Sri Dasaradha Rama Rao garu looks after the temple's maintenance for nearly two decades, funded by donations from family members.</p></div></div>
+      <div class="t-item reveal"><div class="t-year">2016</div><div class="t-dot"></div><div class="t-body"><h3>Rebuilt on the same premises</h3><p>Puppala Vara Prasad and Puppala Ravi Kumar of Chennuru take up the major task of reconstructing the temple.</p></div></div>
+      <div class="t-item reveal"><div class="t-year">2022</div><div class="t-dot"></div><div class="t-body"><h3>Sri Kodanda Rama Trust formed</h3><p>Registered at the Sub Registrar office, Koutharam, to develop the temple further and support the village.</p></div></div>
+      <div class="t-item now reveal"><div class="t-year">2026</div><div class="t-dot"></div><div class="t-body"><h3>Bhumi Puja for the Bhajan Mandir</h3><p>Construction begins on a Bhajan Mandir and function hall for Chennuru and the surrounding villages.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Worship -->
+<section class="section">
+  <div class="wrap worship">
+    <figure class="reveal" data-zoom>
+      <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/Temple-1.jpg" alt="Sri Kodanda Rama temple and the decorated idols during Sri Sita Rama Kalyanam"></div>
+      <figcaption>The temple today, and the deities adorned for Sri Sita Rama Kalyanam.</figcaption>
+    </figure>
+    <div class="reveal d1">
+      <span class="eyebrow">How we support the temple</span>
+      <h2 class="h2" style="margin-top:14px">Celebrating Srirama Navami, every year</h2>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Regular maintenance.</b> Chennuri family members in Hyderabad donate regularly towards the upkeep of the temple.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Sri Sita Rama Kalyanam.</b> Conducted on the auspicious Srirama Navami each year, with family members taking part on the festival day.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Ornaments for the deities.</b> Donations for ornaments for Swamivaru and Ammavaru, Lakshmana Swamy and Anjaneya Swamy.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Bhajan Mandir project -->
+<section class="section bg-soft" id="bhajan-mandir">
+  <div class="wrap">
+    <article class="project reveal">
+      <div class="project-strip" data-zoom><img src="https://www.chennuricharitabletrust.com/img/Bhumi_Puja.jpg" alt="Trustees performing the Bhumi Puja for Sri Kodanda Rama Bhajan Mandir in Chennuru"></div>
+      <div class="project-body">
+        <div>
+          <span class="tag">Current project</span>
+          <h2 class="h2">Sri Kodanda Rama Bhajan Mandir</h2>
+          <div class="prose">
+            <p>Caring for the temple brought the family closer to the people of Chennuru. Villagers asked for a function hall to serve Chennuru and the surrounding villages, so the <strong>Chennuri Charitable Trust</strong> took up a project to build a Bhajan Mandir, Kalyana Mandapam and function hall in the village.</p>
+            <p>CCT identified a 31-cent plot and donated towards it on the condition that the Mandir be named after <strong>Sri Chennuri Pardha Saradhy and Smt Chennuri Sita Mahalakshmi</strong>. Sri Kodanda Rama Trust, Chennuru also stepped in to develop the facility, bringing in some 100 tipper loads of earth to level the plot.</p>
+            <p>Trustees Mr CV Subba Row, Mrs C Laxmi Row and Mr CVB Krishna performed the Bhumi Puja at the muhurtham given by the pandits. It is a very happy moment for the trustees to be working for the village where their great-grandfather and grandfather lived and served, and the facility is planned on a self-sustaining model.</p>
+          </div>
+        </div>
+        <div>
+          <div class="facts">
+            <div class="fact"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><small>Bhumi Puja</small><b>Thursday, 23 April 2026, 8:06 a.m.</b></div></div>
+            <div class="fact"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Location</small><b>Chennuru village, Pedana Mandal, Krishna Dist.</b></div></div>
+            <div class="fact"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><div><small>Facility</small><b>Bhajan Mandir, Kalyana Mandapam &amp; function hall</b></div></div>
+            <div class="fact"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></span><div><small>Land</small><b>31 cents, levelled with ~100 tipper loads</b></div></div>
+          </div>
+          <div class="appeal">
+            <p>The trustees appeal to relatives, friends and philanthropists to donate and support this project.</p>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="contact.html#donate">Support the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-outline btn-sm" href="https://www.chennuricharitabletrust.com/pdf/Chennuri_CHaritable_Trust.pdf" target="_blank" rel="noopener">Project details (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Trusts -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who looks after it</span>
+      <h2 class="h2">Two trusts, one purpose</h2>
+    </div>
+    <div class="trusts">
+      <div class="card trust reveal">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v2h16V7z"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9M3 21h18"/></svg></span>
+        <h3 class="h3">Sri Kodanda Rama Trust</h3>
+        <p>Formed in 2022 to develop the temple further and take up other support activities in the village. Registered at the Sub Registrar office, Koutharam village, Pedana Mandal, Krishna District.</p>
+        <div class="people"><span>Mr CV Subba Row (s/o Sri Janaki Ram)</span><span>Mr CVB Krishna</span><span>Mr Puppala Divakar</span><span>Mr Puppala Vara Prasad</span><span>Mr Puppala Ravi Kumar</span></div>
+      </div>
+      <div class="card trust reveal d1">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>
+        <h3 class="h3">Chennuri Charitable Trust</h3>
+        <p>A not-for-profit organisation started in memory of the forefathers of the Chennuri family to help support the needy in education, health and religious activities.</p>
+        <a class="more" href="about.html">About the Trust <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Help build the Bhajan Mandir in Chennuru</h2>
+        <p>Every contribution goes towards a lasting facility for the village where our families began.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-white" href="contact.html#donate">Donate now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="contact.html">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

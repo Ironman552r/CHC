@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | Chennuri Charitable Trust</title>
+<meta name="description" content="Chennuri Charitable Trust was started in 2019 by Chennuri Venkata Subba Row and Chennuri Venkata Bala Krishna in memory of their parents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .intro{display:grid;grid-template-columns:1.2fr .8fr;gap:72px;align-items:center}
+  .intro .h2{margin:14px 0 22px}
+  .intro .photo{aspect-ratio:366/400;max-width:400px;justify-self:end;width:100%}
+  .quote{margin-top:28px;padding:22px 26px;border-radius:16px;background:var(--blue-50);border-left:4px solid var(--blue);font-family:var(--display);font-size:19px;font-weight:500;color:var(--navy);line-height:1.5}
+
+  .founders{display:grid;gap:28px}
+  .founder{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:var(--shadow)}
+  .founder .photo{aspect-ratio:191/200;box-shadow:none}
+  .founder .role{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .founder h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin:8px 0 14px}
+  .founder p{color:var(--muted)}
+  .founder .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+  .members{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .member{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 24px;box-shadow:var(--shadow);text-align:center;transition:transform .3s,box-shadow .3s}
+  .member:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--blue-400),var(--blue-600));box-shadow:0 10px 22px rgba(17,89,178,.3)}
+  .member h3{font-size:18px;font-weight:500;line-height:1.3}
+  .member p{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+
+  @media (max-width:960px){
+    .intro{grid-template-columns:1fr;gap:44px}
+    .intro .photo{justify-self:start}
+    .members{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .founder{grid-template-columns:1fr;gap:24px;padding:26px}
+    .founder .photo{max-width:200px}
+    .members{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>About Us</span></nav>
+    <h1 class="h1">About the Trust</h1>
+    <p class="lead">A family trust built on a simple idea: help those in need, the way our parents and grandparents did.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro">
+    <div class="reveal">
+      <span class="eyebrow">Chennuri Charitable Trust</span>
+      <h2 class="h2">Started in 2019, in memory of our parents</h2>
+      <div class="prose">
+        <p>Chennuri Charitable Trust is a public trust started in 2019 by <strong>Chennuri Venkata Subba Row</strong> and <strong>Chennuri Venkata Bala Krishna</strong>, in memory of their father <strong>Sri Chennuri Janaki Ram</strong> and mother <strong>Smt Chennuri Rama Lakshmi</strong>.</p>
+        <p>Our aim is to help support the needy in education, health and religious activities.</p>
+      </div>
+      <p class="quote">A law-abiding trust with zero administrative expense, run on interest earnings from capital raised by the family.</p>
+    </div>
+    <div class="photo reveal d1"><img src="https://www.chennuricharitabletrust.com/img/family-new.jpg" alt="Trustees of Chennuri Charitable Trust at a Telugu Times event"></div>
+  </div>
+</section>
+
+<section class="section bg-soft">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Founders</span>
+      <h2 class="h2">The people behind the Trust</h2>
+    </div>
+    <div class="founders">
+      <article class="founder reveal">
+        <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/photo-1.jpg" alt="Chennuri Venkata Subba Row"></div>
+        <div>
+          <span class="role">Founder &amp; Trustee</span>
+          <h3>Chennuri Venkata Subba Row</h3>
+          <p>A media professional with more than four decades in senior roles across regional, national and international media. He worked with Eenadu, Udayam and the Indian Express for nearly two decades before starting <strong style="color:var(--text)">Telugu Times</strong> in 2003, the first global Telugu newspaper published from the USA. As its Editor, Publisher and Managing Director, he has built it into a print, online and social media platform that serves the NRI Telugu community and bridges NRI Telugus with the Telugu states.</p>
+          <div class="tags"><span class="tag">Media, 40+ years</span><span class="tag">Telugu Times, USA</span></div>
+        </div>
+      </article>
+      <article class="founder reveal">
+        <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/photo-2.jpg" alt="Chennuri Venkata Bala Krishna"></div>
+        <div>
+          <span class="role">Founder &amp; Trustee</span>
+          <h3>Chennuri Venkata Bala Krishna</h3>
+          <p>Has served school education for more than three decades. After nearly ten years in school book publishing, he became an entrepreneur. Today <strong style="color:var(--text)">Arrow Publications Pvt Ltd</strong>, with him as Managing Director, caters to the school book needs of 17 states in India through over 500 distributors, empowering school education with more than 600 titles.</p>
+          <div class="tags"><span class="tag">Education, 30+ years</span><span class="tag">Arrow Publications</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Trust members</span>
+      <h2 class="h2">Meet our trustees</h2>
+    </div>
+    <div class="members">
+      <div class="member reveal"><div class="avatar">VS</div><h3>Chennuri Venkata Subba Row</h3><p>Editor, Publisher &amp; CEO of Telugu Times, USA. Over four decades in media.</p></div>
+      <div class="member reveal d1"><div class="avatar">VL</div><h3>Smt. Chennuri Vara Laxmi Row</h3><p>Director, Telugu Times.</p></div>
+      <div class="member reveal d2"><div class="avatar">VB</div><h3>Chennuri Venkata Bala Krishna</h3><p>Managing Director, Arrow Publications Pvt Ltd, Hyderabad.</p></div>
+      <div class="member reveal d3"><div class="avatar">VK</div><h3>Smt. Chennuri Vani Bala Krishna</h3><p>Associate in the Arrow business activities.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>See what guides our work</h2>
+        <p>Read the objectives the Trust was formed to pursue.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-white" href="objectives.html">Our objectives <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

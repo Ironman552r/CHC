@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chennuri Charitable Trust | Hyderabad</title>
+<meta name="description" content="Chennuri Charitable Trust is a not-for-profit trust started in memory of the forefathers of the Chennuri family, supporting the needy in education, health and religious activities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;align-items:center;color:#fff;background:var(--navy)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://www.chennuricharitabletrust.com/img/bg-hero.png") center/cover no-repeat;opacity:.6;transform:scale(1.04);animation:settle 2.4s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(20,24,62,.97) 0%,rgba(17,89,178,.85) 52%,rgba(17,89,178,.35) 100%)}
+  @keyframes settle{to{transform:none}}
+  .hero-inner{padding:calc(var(--header-h) + 60px) 0 120px;max-width:760px}
+  .hero .h1{color:#fff;font-size:clamp(44px,7vw,82px);margin-top:22px}
+  .hero .h1 em{font-style:normal;color:#9cc3f5}
+  .hero .lead{margin-top:24px;max-width:600px;font-size:clamp(17px,1.8vw,20px)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .hero-pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+  .hero-pillars span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+  .hero-pillars svg{width:16px;height:16px;color:#9cc3f5}
+  .hero .fade{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero .f2{animation-delay:.12s}.hero .f3{animation-delay:.24s}.hero .f4{animation-delay:.36s}.hero .f5{animation-delay:.48s}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;border:2px solid rgba(255,255,255,.35)}
+  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+  /* Stats */
+  .stats{position:relative;z-index:2;margin-top:-64px}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden}
+  .stat{padding:30px 28px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-family:var(--display);font-weight:700;font-size:34px;color:var(--blue);line-height:1.1}
+  .stat span{display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.45}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .about-grid .h2{margin:14px 0 22px}
+  .about-photo{position:relative}
+  .about-photo .photo{aspect-ratio:366/400}
+  .about-photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border-radius:22px;background:var(--blue-50);z-index:-1}
+  .about-grid .btn{margin-top:30px}
+
+  /* Focus areas */
+  .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .focus .card{transition:transform .3s,box-shadow .3s,border-color .3s}
+  .focus .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue-100)}
+  .focus h3{margin:22px 0 10px}
+  .focus p{color:var(--muted);font-size:15.5px}
+
+  /* Legacy */
+  .legacy{display:grid;gap:96px}
+  .story{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center}
+  .story.flip .story-media{order:2}
+  .story .gen{font-family:var(--display);font-weight:700;font-size:15px;color:var(--blue);letter-spacing:.04em}
+  .story .h2{margin:10px 0 20px;font-size:clamp(26px,3vw,36px)}
+  .story-media{display:grid;gap:14px}
+  .story-media.two{grid-template-columns:1fr 1fr;align-items:end}
+  .story-media .photo{background:#e9eef7}
+  .story-media .photo img{object-fit:cover}
+  .portrait{max-width:340px;aspect-ratio:185/221}
+  .tribute{position:relative;border-radius:24px;padding:56px;background:var(--navy);color:rgba(255,255,255,.8);display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;overflow:hidden;isolation:isolate}
+  .tribute::before{content:"";position:absolute;z-index:-1;right:-120px;top:-160px;width:440px;height:440px;border-radius:50%;border:60px solid rgba(255,255,255,.04)}
+  .tribute h2{color:#fff;font-size:clamp(26px,3vw,34px);margin:14px 0 18px}
+  .tribute p+p{margin-top:14px}
+  .tribute .photo{aspect-ratio:715/480;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .tribute .btn{margin-top:28px}
+
+  /* Activities */
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .act{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .act:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .act .thumb{aspect-ratio:600/350;overflow:hidden;background:var(--blue-100)}
+  .act .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .act:hover .thumb img{transform:scale(1.04)}
+  .act .body{padding:24px 26px 28px}
+  .act h3{font-size:19px;font-weight:500;margin:12px 0 8px}
+  .act p{font-size:15px;color:var(--muted)}
+  .center-actions{display:flex;justify-content:center;margin-top:44px}
+
+  /* Family tree */
+  .tree-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:center}
+  .tree-grid .photo{aspect-ratio:715/480;background:#fff}
+  .tree-grid .photo img{object-fit:contain}
+
+  @media (max-width:960px){
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .about-grid,.story,.tribute,.tree-grid{grid-template-columns:1fr;gap:44px}
+    .story.flip .story-media{order:0}
+    .about-photo{max-width:440px}
+    .tribute{padding:40px 28px}
+    .focus,.acts{grid-template-columns:1fr}
+    .legacy{gap:72px}
+  }
+  @media (max-width:520px){
+    .stat{padding:22px 18px}
+    .stat b{font-size:28px}
+    .hero-inner{padding-bottom:110px}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow light fade">Chennuri Charitable Trust &middot; Hyderabad</span>
+      <h1 class="h1 fade f2">Charity runs in the <em>family</em>.</h1>
+      <p class="lead fade f3" style="color:rgba(255,255,255,.82)">A not-for-profit trust started in memory of the forefathers of the Chennuri family, to help support the needy in education, health and religious activities.</p>
+      <div class="hero-actions fade f4">
+        <a class="btn btn-white" href="about.html">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="contact.html#donate">Donate to the Trust</a>
+      </div>
+      <div class="hero-pillars fade f5">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Education</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>Health</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v2h16V7z"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9M3 21h18"/></svg>Religious activities</span>
+      </div>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><b>2019</b><span>Year the Trust was founded</span></div>
+      <div class="stat"><b>100 yrs</b><span>Caring for Sri Kodanda Rama Temple</span></div>
+      <div class="stat"><b>Zero</b><span>Administrative expense, run on interest earnings</span></div>
+      <div class="stat"><b>200</b><span>Residents at Sadhana Institute we sponsor meals for</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/family-new.jpg" alt="The trustees of Chennuri Charitable Trust"></div>
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow">Who we are</span>
+      <h2 class="h2">In memory of those who gave before us</h2>
+      <div class="prose">
+        <p>Chennuri Charitable Trust is a public trust started in 2019 by <strong>Chennuri Venkata Subba Row</strong> and <strong>Chennuri Venkata Bala Krishna</strong>, in memory of their father Sri Chennuri Janaki Ram and mother Smt Chennuri Rama Lakshmi.</p>
+        <p>The family raised the first capital and runs the Trust on its interest earnings alone, with zero administrative expense. Every case is reviewed individually, and the Trust is operated in the most transparent manner.</p>
+      </div>
+      <a class="btn btn-primary" href="about.html">Meet the trustees <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Focus -->
+<section class="section bg-soft">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What we do</span>
+      <h2 class="h2">Where we help</h2>
+      <p class="lead">Partial or complete support for families in need, examined case by case.</p>
+    </div>
+    <div class="focus">
+      <div class="card reveal">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+        <h3 class="h3">Education</h3>
+        <p>Digital classrooms, rebuilt libraries, awards for top students and support for teachers, so more children can learn well.</p>
+      </div>
+      <div class="card reveal d1">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>
+        <h3 class="h3">Health &amp; welfare</h3>
+        <p>Medical help for poor families, regular support to Sadhana Institute, and donations to orphanages on family occasions.</p>
+      </div>
+      <div class="card reveal d2">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v2h16V7z"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9M3 21h18"/></svg></span>
+        <h3 class="h3">Religious activities</h3>
+        <p>Caring for Sri Kodanda Rama Temple in Chennuru, the annual Sita Rama Kalyanam, and pilgrim accommodation at Vedadri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Legacy -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Chennuri family</span>
+      <h2 class="h2">Four generations of giving</h2>
+      <p class="lead">From Chennuru village to Bandar, Vijayawada, Guntur and Hyderabad, and today across cities and countries.</p>
+    </div>
+    <div class="legacy">
+      <article class="story">
+        <div class="story-media reveal"><div class="photo portrait"><img src="https://www.chennuricharitabletrust.com/img/late-2.PNG" alt="Late Sri Chennuri Venkata Subba Rao"></div></div>
+        <div class="reveal d1">
+          <span class="gen">The beginning</span>
+          <h2 class="h2">Late Sri Chennuri Venkata Subba Rao</h2>
+          <div class="prose">
+            <p>Known in Chennuru village, Pedana Mandal, as a generous, kind-hearted philanthropist, he took up the family's responsibilities while still a minor, earning him the name <strong>"Minor Subba Rao"</strong>, and later served as President of Chennuru village for many years.</p>
+            <p>Over three to four decades, his lands, mango and coconut groves were gradually spent on the welfare of the village and on the freedom movement. He passed away in his house during the 1949 cyclone.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="story flip">
+        <div class="story-media reveal" data-zoom><div class="photo" style="aspect-ratio:600/456"><img src="https://www.chennuricharitabletrust.com/img/family.jpg" alt="The senior generation of the Chennuri family"></div></div>
+        <div class="reveal d1">
+          <span class="gen">The senior generation</span>
+          <h2 class="h2">Four brothers, one family</h2>
+          <div class="prose">
+            <p>Subba Rao garu had four sons and three daughters. The brothers, <strong>Chennuri Chalapati Rao</strong> (Indian Railways), <strong>Dasaradha Rama Rao</strong> (Indian Posts), <strong>Janaki Ram</strong> (LIC of India) and <strong>Pardha Saradhi</strong> (BHEL), grew in their careers with a strong bond as one family.</p>
+            <p>They raised their children the same way, which is why we say charity runs in the family DNA.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="story">
+        <div class="story-media two reveal" data-zoom>
+          <div class="photo" style="aspect-ratio:385/456"><img src="https://www.chennuricharitabletrust.com/img/family-1.jpg" alt="Late Sri Chennuri Janaki Ram"></div>
+          <div class="photo" style="aspect-ratio:500/629"><img src="https://www.chennuricharitabletrust.com/img/family-2.jpg" alt="Late Sri Janaki Ram and Late Smt Rama Lakshmi"></div>
+        </div>
+        <div class="reveal d1">
+          <span class="gen">Our inspiration</span>
+          <h2 class="h2">Sri Chennuri Janaki Ram &amp; Smt Rama Lakshmi</h2>
+          <div class="prose">
+            <p>With only an SSLC, Janaki Ram garu rose through LIC of India the hard way. As Development Officer in Jaggayyapet from 1958 to 1971, he made a name for himself in the town without any local position, property or business.</p>
+            <p>He was instrumental in starting <strong>Jawaharlal Nehru Primary Montessori School</strong>, the town's first English-medium convent, and played a key role in securing Andhra University's permission for the <strong>Smt Gentela Sakuntalamma Junior College</strong>, inaugurated around 1968-69. Elders in Jaggayyapet still remember him, and through it all he was ably supported by his wife, Smt Rama Lakshmi.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tribute reveal">
+        <div>
+          <span class="eyebrow light">With gratitude</span>
+          <h2>Tribute to Late Sri Chennuri Pardha Saradhy &amp; Smt Chennuri Sita Maha Lakshmi</h2>
+          <p>Our heartfelt thanks to our babayya, Sri Pardha Saradhy, fourth son of Sri Subba Rao garu, and our pinni, Smt Sita Mahalakshmi, who left their life savings to the Trust through their will.</p>
+          <p>In their names, we have purchased land and are building a Kalyana Mandapam in Chennuru village, at a cost of around Rs 70 lakh.</p>
+          <a class="btn btn-white" href="temple.html#bhajan-mandir">See the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="photo" data-zoom><img src="https://www.chennuricharitabletrust.com/img/family-3.JPG" alt="Late Sri Chennuri Pardha Saradhy and Late Smt Chennuri Sita Maha Lakshmi"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Activities preview -->
+<section class="section bg-soft">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Recent activities</span>
+      <h2 class="h2">Our work so far</h2>
+    </div>
+    <div class="acts">
+      <a class="act reveal" href="activities.html#digital-classroom">
+        <div class="thumb"><img src="https://www.chennuricharitabletrust.com/img/project-5.jpg" alt="Digital classroom inauguration in Jaggayyapet" loading="lazy"></div>
+        <div class="body"><span class="tag">Education</span><h3>Digital classroom, Jaggayyapet</h3><p>Donated in the names of Sri Janaki Ram and Smt Rama Lakshmi at ZP High School.</p></div>
+      </a>
+      <a class="act reveal d1" href="activities.html#sadhana">
+        <div class="thumb"><img src="https://www.chennuricharitabletrust.com/img/project-8.jpg" alt="Supporting Sadhana Institute, Hyderabad" loading="lazy"></div>
+        <div class="body"><span class="tag">Welfare</span><h3>Sadhana Institute, Hyderabad</h3><p>Regular donations and festive lunches for 200 residents.</p></div>
+      </a>
+      <a class="act reveal d2" href="activities.html#awards">
+        <div class="thumb"><img src="https://www.chennuricharitabletrust.com/img/project-6.jpg" alt="Appreciation certificates for top students" loading="lazy"></div>
+        <div class="body"><span class="tag">Education</span><h3>Awards for top students</h3><p>Certificates and cash awards for 22 toppers in 10th and Intermediate.</p></div>
+      </a>
+    </div>
+    <div class="center-actions reveal"><a class="btn btn-outline" href="activities.html">View all activities <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- Family tree -->
+<section class="section">
+  <div class="wrap tree-grid">
+    <div class="reveal">
+      <span class="eyebrow">Our roots</span>
+      <h2 class="h2" style="margin:14px 0 20px">The family tree</h2>
+      <div class="prose"><p>Started in Chennuru village with Sri Chennuri Venkata Subba Rao garu, the family today is spread across many cities and countries, with family members holding senior positions and the next generation rising in their own careers.</p><p>This chart was made around 2012. We proudly present it here.</p></div>
+    </div>
+    <figure class="reveal d1" data-zoom>
+      <div class="photo"><img src="https://www.chennuricharitabletrust.com/img/tree.JPG" alt="Family tree of Sri Chennuri Venkata Subba Rao" loading="lazy"></div>
+      <figcaption>Tap the image to enlarge.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Help us serve more people</h2>
+        <p>We welcome donations from family, friends and philanthropists who know our work.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-white" href="contact.html#donate">Donate now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="contact.html">Request support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
